@@ -27,3 +27,16 @@ probabilities match `predict_proba` for all 885 test students.
 
 If you change the model in the notebook, run `python3 train.py data.csv` and upload the two new model files.
 Also change `CACHE_NAME` in `sw.js` (for example to `dropout-app-v4`) so installed phones download the new model.
+
+## Tests
+`tests/app_tests.py` checks the app in headless Chrome at phone size: the browser forest against scikit-learn on all
+885 test students, real students end to end, input validation, the what-if suggestions, offline use and installability,
+plus load time and prediction speed (also on a simulated phone: 4G and a 4x slower CPU).
+
+```
+pip install playwright && playwright install chromium
+python3 tests/app_tests.py .
+```
+
+Results are saved to `tests/app_test_results.json`. Last run: 20 passed, 1 failed (for 26 of 284 real dropouts, passing
+2 more 2nd-semester courses raises the predicted risk, because random forests are not forced to be monotonic).

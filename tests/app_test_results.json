@@ -1,0 +1,198 @@
+[
+ {
+  "area": "Model correctness",
+  "test": "App vs scikit-learn on all 885 test students",
+  "result": "same class for 885/885; max probability difference 0.0005",
+  "passed": true,
+  "criterion": "100% same class and difference ≤ 0.0006 (stored values are rounded to 3 decimals)"
+ },
+ {
+  "area": "Model correctness",
+  "test": "All trees loaded from the two model files",
+  "result": "200 trees",
+  "passed": true,
+  "criterion": "200 trees"
+ },
+ {
+  "area": "Model correctness",
+  "test": "Test accuracy computed inside the browser",
+  "result": "0.766",
+  "passed": true,
+  "criterion": "equals notebook Step 10 (0.766)"
+ },
+ {
+  "area": "End-to-end prediction",
+  "test": "Real dropout student #344 (UI path)",
+  "result": "High dropout risk, Dropout 96%; Test student 344: actually DROPOUT.",
+  "passed": true,
+  "criterion": "shows 'High dropout risk' for a student who really dropped out"
+ },
+ {
+  "area": "End-to-end prediction",
+  "test": "Real graduate student #125 (UI path)",
+  "result": "Likely to graduate, Graduate 96%; Test student 125: actually GRADUATE.",
+  "passed": true,
+  "criterion": "shows 'Likely to graduate' for a student who really graduated"
+ },
+ {
+  "area": "End-to-end prediction",
+  "test": "Probabilities add up to 100% (all 885 students)",
+  "result": "largest deviation 5.50e-06",
+  "passed": true,
+  "criterion": "|P(D)+P(E)+P(G) − 1| ≤ 0.0001 (train.py stores leaf probabilities to 4 decimals; the screen shows whole percentages)"
+ },
+ {
+  "area": "Input validation",
+  "test": "Student number: negative number ('-5')",
+  "result": "corrected to 0, no error",
+  "passed": true,
+  "criterion": "clamped/rounded to 0"
+ },
+ {
+  "area": "Input validation",
+  "test": "Student number: number too large ('9999')",
+  "result": "corrected to 884, no error",
+  "passed": true,
+  "criterion": "clamped/rounded to 884"
+ },
+ {
+  "area": "Input validation",
+  "test": "Student number: empty box ('')",
+  "result": "corrected to 0, no error",
+  "passed": true,
+  "criterion": "clamped/rounded to 0"
+ },
+ {
+  "area": "Input validation",
+  "test": "Student number: decimal number ('12.7')",
+  "result": "corrected to 13, no error",
+  "passed": true,
+  "criterion": "clamped/rounded to 13"
+ },
+ {
+  "area": "Input validation",
+  "test": "Sliders limited to the dataset's real min–max",
+  "result": "8 sliders, 0 problems",
+  "passed": true,
+  "criterion": "every slider's range equals the data range and rejects values outside it"
+ },
+ {
+  "area": "Input validation",
+  "test": "Cannot pass more courses than enrolled",
+  "result": "after setting passed = 8 with enrolled = 3: enrolled = 8, passed = 8",
+  "passed": true,
+  "criterion": "passed ≤ enrolled is kept automatically"
+ },
+ {
+  "area": "What-if explanations",
+  "test": "Passing 2 more 2nd-sem courses (real dropouts)",
+  "result": "risk went down or stayed equal for 258/284 students",
+  "passed": false,
+  "criterion": "≥ 95% of cases move in the expected direction (trees are not forced to be monotonic)"
+ },
+ {
+  "area": "Installable app (PWA)",
+  "test": "Manifest and icons",
+  "result": "name 'Dropout AI', display standalone, 3 icons load",
+  "passed": true,
+  "criterion": "standalone display and every icon loads"
+ },
+ {
+  "area": "Installable app (PWA)",
+  "test": "Works offline after the first visit",
+  "result": "service worker active: True; offline reload shows 'High dropout risk'",
+  "passed": true,
+  "criterion": "app and model load with no network"
+ },
+ {
+  "area": "Installable app (PWA)",
+  "test": "Remembers the last student after reopening",
+  "result": "saved mode 'typical'",
+  "passed": true,
+  "criterion": "state is saved on the device"
+ },
+ {
+  "area": "Errors",
+  "test": "JavaScript errors during all tests",
+  "result": "0 errors",
+  "passed": true,
+  "criterion": "0 errors"
+ },
+ {
+  "area": "Performance",
+  "test": "Total download size (first visit)",
+  "result": "3.48 MB (model 3.44 MB)",
+  "passed": null,
+  "criterion": "measured"
+ },
+ {
+  "area": "Performance",
+  "test": "Time to first prediction, first visit (Laptop, no network limit)",
+  "result": "median 483 ms (min 471, max 495, n = 5)",
+  "passed": null,
+  "criterion": "measured"
+ },
+ {
+  "area": "Performance",
+  "test": "Time to first prediction, reopening (Laptop, no network limit)",
+  "result": "median 276 ms (min 265, max 296, n = 5)",
+  "passed": null,
+  "criterion": "measured"
+ },
+ {
+  "area": "Performance",
+  "test": "Time to first prediction, first visit (Simulated phone: 4G + 4x slower CPU)",
+  "result": "median 2679 ms (min 2601, max 2783, n = 5)",
+  "passed": null,
+  "criterion": "measured"
+ },
+ {
+  "area": "Performance",
+  "test": "Time to first prediction, reopening (Simulated phone: 4G + 4x slower CPU)",
+  "result": "median 741 ms (min 641, max 767, n = 5)",
+  "passed": null,
+  "criterion": "measured"
+ },
+ {
+  "area": "Performance",
+  "test": "One prediction, 200 trees (laptop)",
+  "result": "median 0.100 ms, 95th percentile 0.200 ms (n = 2,000)",
+  "passed": true,
+  "criterion": "< 100 ms feels instant when moving a slider"
+ },
+ {
+  "area": "Performance",
+  "test": "Full screen update on a slider move, incl. 5 what-if predictions (laptop)",
+  "result": "0.9 ms",
+  "passed": true,
+  "criterion": "< 100 ms"
+ },
+ {
+  "area": "Performance",
+  "test": "JavaScript memory after loading (laptop)",
+  "result": "21.3 MB",
+  "passed": null,
+  "criterion": "measured"
+ },
+ {
+  "area": "Performance",
+  "test": "One prediction, 200 trees (simulated phone, 4x slower CPU)",
+  "result": "median 0.100 ms, 95th percentile 1.000 ms (n = 2,000)",
+  "passed": true,
+  "criterion": "< 100 ms feels instant when moving a slider"
+ },
+ {
+  "area": "Performance",
+  "test": "Full screen update on a slider move, incl. 5 what-if predictions (simulated phone, 4x slower CPU)",
+  "result": "3.5 ms",
+  "passed": true,
+  "criterion": "< 100 ms"
+ },
+ {
+  "area": "Performance",
+  "test": "JavaScript memory after loading (simulated phone, 4x slower CPU)",
+  "result": "33.1 MB",
+  "passed": null,
+  "criterion": "measured"
+ }
+]
