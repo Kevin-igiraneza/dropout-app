@@ -104,7 +104,7 @@ try:
             return correct / __app.model.students.length;
         }""")
         record("Model correctness", "Test accuracy computed inside the browser",
-               f"{accuracy:.3f}", abs(accuracy - 0.766) < 0.0006, "equals notebook Step 10 (0.766)")
+               f"{accuracy:.3f}", abs(accuracy - 0.766) < 0.0006, "equals notebook Step 8 (0.766)")
 
         # ------------------------------------------------------------------ 2. End-to-end prediction
         def show_real_student(number_text):

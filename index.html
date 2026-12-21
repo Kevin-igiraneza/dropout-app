@@ -344,7 +344,7 @@ function setMode(m) {
 
 /** Draws the model comparison and feature-importance bars on the second tab. */
 function buildModelTab() {
-  // Tuned models (Step 10 of the notebook): test-set accuracy, Dropout recall, macro F1
+  // Tuned models (Step 8 of the notebook): test-set accuracy, Dropout recall, macro F1
   const models = [["KNN (k=7)", .693, .609, .590], ["Decision Tree", .733, .718, .656],
                   ["Random Forest", .766, .761, .669], ["Neural Network", .760, .725, .679]];
   const metrics = [["Accuracy", 1], ["Dropout recall", 2], ["Macro F1", 3]];

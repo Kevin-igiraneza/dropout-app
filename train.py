@@ -2,7 +2,7 @@
 
 Usage: python3 train.py data.csv
 Writes model-1.json and model-2.json (100 trees each) next to this script.
-The settings below are the best ones found by 5-fold cross-validation in Step 10 of the notebook.
+The settings below are the best ones found by 5-fold cross-validation in Step 8 of the notebook.
 """
 import json, sys
 import numpy as np, pandas as pd
@@ -18,7 +18,7 @@ cat_cols = ["Marital status","Application mode","Course","Previous qualification
 raw_cols = list(X.columns)
 X = pd.get_dummies(X, columns=cat_cols, dtype=int)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
-# Tuned settings from Step 10 (GridSearchCV, 5-fold CV on the training set only)
+# Tuned settings from Step 8 (GridSearchCV, 5-fold CV on the training set only)
 rf = RandomForestClassifier(n_estimators=200, max_depth=20, max_features="sqrt", min_samples_leaf=1,
                             random_state=42, n_jobs=-1, oob_score=True).fit(X_train, y_train)
 pred = rf.predict(X_test)

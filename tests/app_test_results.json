@@ -18,7 +18,7 @@
   "test": "Test accuracy computed inside the browser",
   "result": "0.766",
   "passed": true,
-  "criterion": "equals notebook Step 10 (0.766)"
+  "criterion": "equals notebook Step 8 (0.766)"
  },
  {
   "area": "End-to-end prediction",

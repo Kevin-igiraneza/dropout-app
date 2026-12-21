@@ -21,7 +21,7 @@ directly on the phone. It works offline once installed, and nothing typed in it 
 
 ## How the model got into the browser
 `train.py` repeats the notebook (same one-hot encoding, `train_test_split(test_size=0.2, random_state=42, stratify=y)`,
-`RandomForestClassifier(n_estimators=200, max_depth=20, max_features="sqrt", random_state=42)`, the settings chosen by cross-validation in Step 10), then writes each tree's split features, thresholds and leaves
+`RandomForestClassifier(n_estimators=200, max_depth=20, max_features="sqrt", random_state=42)`, the settings chosen by cross-validation in Step 8), then writes each tree's split features, thresholds and leaves
 to `model-1.json` and `model-2.json` (100 trees each). The app walks the trees the same way scikit-learn does (comparing values as 32-bit floats), so its
 probabilities match `predict_proba` for all 885 test students.
 
