@@ -46,7 +46,7 @@ header small{font-size:13px;opacity:.85}
 <header>
   <div class="wrap">
     <div class="top">
-      <div><h1 style="font-size:20px">Dropout Predictor</h1><small>Random Forest · 200 trees · 76.7% test accuracy</small></div>
+      <div><h1 style="font-size:20px">Dropout Predictor</h1><small>Random Forest · 200 trees · 76.6% test accuracy</small></div>
       <button id="install" type="button">Install app</button>
     </div>
     <h2 id="verdict">Loading model…</h2>
@@ -133,20 +133,20 @@ input[type=range]{width:100%;height:32px;accent-color:var(--g)}
 <section id="model">
   <div class="card">
     <h3>The Random Forest catches 3 in 4 dropouts</h3>
-    <div class="big"><div><b>76.7%</b>test accuracy</div><div><b>216/284</b>dropouts caught</div><div><b>77.1%</b>out-of-bag accuracy</div></div>
+    <div class="big"><div><b>76.6%</b>test accuracy</div><div><b>216/284</b>dropouts caught</div><div><b>76.9%</b>out-of-bag accuracy</div></div>
     <p class="hint">Tested on 885 students the model never saw during training.</p>
   </div>
   <div class="card metric"><h3>Four models compared</h3><div id="cmp"></div>
-    <p class="hint">The forest was chosen for the best Dropout recall and accuracy, and because its feature importance explains its predictions. The neural network handles the Enrolled class best.</p></div>
+    <p class="hint">All four models were tuned with 5-fold cross-validation on the training students only. The forest was chosen because it had the best cross-validated Dropout recall, and its feature importance explains its predictions. The neural network handles the Enrolled class best.</p></div>
   <div class="card"><h3>What the forest looks at most</h3><div id="imp"></div>
     <p class="hint">Gini importance: each feature's share of the total impurity reduction across all 200 trees.</p></div>
   <div class="card"><h3>About this project</h3>
     <p><b>Predicting Student Dropout with Machine Learning</b><br>Computer Intelligence · Kevin Igiraneza (224005430)</p>
     <ul>
       <li>Data: UCI "Predict Students' Dropout and Academic Success", 4,424 students, 36 features (Realinho et al., 2022, CC BY 4.0).</li>
-      <li>9 code columns one-hot encoded → 247 features. 80/20 stratified split, random_state 42.</li>
+      <li>9 code columns one-hot encoded → 247 features. 80/20 stratified split, random_state 42. Forest settings tuned by cross-validation: max_depth 20, sqrt features per split.</li>
       <li>The trees run inside your phone. Nothing you enter is sent anywhere, and the app works offline once installed.</li>
-      <li>The Enrolled class is the hardest to predict (F1 0.39), because many enrolled students look like future graduates.</li>
+      <li>The Enrolled class is the hardest to predict (F1 0.38), because many enrolled students look like future graduates.</li>
     </ul>
     <p class="hint">A prediction is a risk signal for offering support early, not a verdict on any student.</p>
   </div>
@@ -344,8 +344,9 @@ function setMode(m) {
 
 /** Draws the model comparison and feature-importance bars on the second tab. */
 function buildModelTab() {
-  const models = [["KNN (k=5)", .695, .637, .603], ["Decision Tree", .757, .683, .676],
-                  ["Random Forest", .767, .761, .672], ["Neural Network", .759, .754, .694]];
+  // Tuned models (Step 10 of the notebook): test-set accuracy, Dropout recall, macro F1
+  const models = [["KNN (k=7)", .693, .609, .590], ["Decision Tree", .733, .718, .656],
+                  ["Random Forest", .766, .761, .669], ["Neural Network", .760, .725, .679]];
   const metrics = [["Accuracy", 1], ["Dropout recall", 2], ["Macro F1", 3]];
   $("cmp").innerHTML = metrics.map(([name, k]) => {
     const top = Math.max(...models.map(m => m[k]));

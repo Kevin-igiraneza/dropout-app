@@ -1,4 +1,9 @@
-"""Reproduce the notebook's Random Forest and export it for the browser."""
+"""Reproduce the notebook's final (tuned) Random Forest and export it for the browser.
+
+Usage: python3 train.py data.csv
+Writes model-1.json and model-2.json (100 trees each) next to this script.
+The settings below are the best ones found by 5-fold cross-validation in Step 10 of the notebook.
+"""
 import json, sys
 import numpy as np, pandas as pd
 from sklearn.model_selection import train_test_split
@@ -13,7 +18,9 @@ cat_cols = ["Marital status","Application mode","Course","Previous qualification
 raw_cols = list(X.columns)
 X = pd.get_dummies(X, columns=cat_cols, dtype=int)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
-rf = RandomForestClassifier(n_estimators=200, random_state=42, n_jobs=-1, oob_score=True).fit(X_train, y_train)
+# Tuned settings from Step 10 (GridSearchCV, 5-fold CV on the training set only)
+rf = RandomForestClassifier(n_estimators=200, max_depth=20, max_features="sqrt", min_samples_leaf=1,
+                            random_state=42, n_jobs=-1, oob_score=True).fit(X_train, y_train)
 pred = rf.predict(X_test)
 print("shape", X.shape, "oob", rf.oob_score_, "test", accuracy_score(y_test, pred),
       "dropout recall", recall_score(y_test, pred, average=None)[0], "macroF1", f1_score(y_test,pred,average="macro"))
@@ -52,7 +59,12 @@ model = {"columns": list(X.columns), "raw_columns": raw_cols, "cat_cols": cat_co
          "trees": trees, "importance": [[k, round(float(v), 4)] for k, v in imp.items()],
          "students": students, "typical": typical,
          "ranges": {c: [float(df[c].min()), float(df[c].max())] for c in raw_cols if c not in cat_cols}}
-json.dump(model, open(sys.argv[2], "w"), separators=(",", ":"))
+# Split into two files (each under 2 MB) so GitHub's web uploader accepts them; the app joins them again
+half = len(trees) // 2
+part_one = dict(model, trees=trees[:half])
+part_two = {"trees": trees[half:]}
+json.dump(part_one, open("model-1.json", "w"), separators=(",", ":"))
+json.dump(part_two, open("model-2.json", "w"), separators=(",", ":"))
 
 # sanity: our own JS-style traversal in Python matches sklearn exactly
 def tree_prob(tr, x):

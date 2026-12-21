@@ -2,7 +2,7 @@
  * Service worker: saves the app and the model on the phone the first time,
  * so the app opens instantly and works with no internet afterwards.
  */
-const CACHE_NAME = "dropout-app-v2";
+const CACHE_NAME = "dropout-app-v3";
 const APP_FILES = ["./", "./index.html", "./model-1.json", "./model-2.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 // Install: download every app file into the cache

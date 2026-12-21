@@ -1,6 +1,6 @@
 # Student Dropout Predictor (phone app)
 
-An installable web app (PWA) that runs Kevin Igiraneza's Random Forest (200 trees, 76.7% test accuracy)
+An installable web app (PWA) that runs Kevin Igiraneza's tuned Random Forest (200 trees, max_depth 20, 76.6% test accuracy)
 directly on the phone. It works offline once installed, and nothing typed in it leaves the phone.
 
 ## Files
@@ -21,9 +21,9 @@ directly on the phone. It works offline once installed, and nothing typed in it 
 
 ## How the model got into the browser
 `train.py` repeats the notebook (same one-hot encoding, `train_test_split(test_size=0.2, random_state=42, stratify=y)`,
-`RandomForestClassifier(n_estimators=200, random_state=42)`), then writes each tree's split features, thresholds and leaves
-to `model.json`. The app walks the trees the same way scikit-learn does (comparing values as 32-bit floats), so its
+`RandomForestClassifier(n_estimators=200, max_depth=20, max_features="sqrt", random_state=42)`, the settings chosen by cross-validation in Step 10), then writes each tree's split features, thresholds and leaves
+to `model-1.json` and `model-2.json` (100 trees each). The app walks the trees the same way scikit-learn does (comparing values as 32-bit floats), so its
 probabilities match `predict_proba` for all 885 test students.
 
-If you change the model in the notebook, run `python3 train.py data.csv model.json`, split it into two halves the same way, and upload the new files.
-Also change `CACHE_NAME` in `sw.js` (for example to `dropout-app-v2`) so installed phones download the new model.
+If you change the model in the notebook, run `python3 train.py data.csv` and upload the two new model files.
+Also change `CACHE_NAME` in `sw.js` (for example to `dropout-app-v4`) so installed phones download the new model.
